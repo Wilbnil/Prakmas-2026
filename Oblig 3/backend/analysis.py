@@ -11,11 +11,9 @@ from sklearn.model_selection import TimeSeriesSplit, TunedThresholdClassifierCV
 
 
 dataset = pd.read_csv('../Dataset/weatherAUS.csv')
-dataset = dataset.loc[
-    (dataset['Rainfall'] < 350)
-    & (dataset['Evaporation'] < 100)
-    & (dataset['WindSpeed9am'] < 100)
-].dropna(subset=['RainTomorrow'])
+dataset =dataset.loc[~((dataset['Rainfall'] >= 350)
+                                        | (dataset['Evaporation'] >= 100)
+                                        | (dataset['WindSpeed9am'] >= 100))].dropna(subset=['RainTomorrow'])
 
 features = dataset.drop(columns=['RainTomorrow'])
 targets = dataset['RainTomorrow'].map({'Yes': 1, 'No': 0})
